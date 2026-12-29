@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Звук в машине</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>Звук в машине</h1>
+  <button id="power" type="button" aria-pressed="false">Включить</button>
+</header>
+
+<p id="note" role="status" hidden></p>
+
+<div class="stage" id="car">
+  <canvas id="scene" title="Крути мышкой, двойной клик вернёт обратно"></canvas>
+  <div class="seats" role="radiogroup" aria-label="Где сидишь">
+    <label class="seat" data-seat="driver"><input type="radio" name="seat" value="driver"><span>Водитель</span></label>
+    <label class="seat" data-seat="passenger"><input type="radio" name="seat" value="passenger"><span>Пассажир</span></label>
+    <label class="seat" data-seat="back"><input type="radio" name="seat" value="back"><span>Сзади</span></label>
+  </div>
+</div>
+
+<div class="row">
+  <div class="tabs" role="radiogroup" aria-label="Откуда слушаем">
+    <label><input type="radio" name="view" value="in"><span>В салоне</span></label>
+    <label><input type="radio" name="view" value="out"><span>Снаружи</span></label>
+  </div>
+  <label class="toggle"><input type="checkbox" id="windows"><span>Окна открыты</span></label>
+</div>
+
+<div class="unit">
+  <div class="tabs" role="radiogroup" aria-label="Магнитола">
+    <label><input type="radio" name="radio" value="stock"><span>Штатная</span></label>
+    <label><input type="radio" name="radio" value="sub"><span>С сабом</span></label>
+    <label><input type="radio" name="radio" value="old"><span>Старая</span></label>
+  </div>
+  <div class="knobs">
+    <label class="knob"><span class="dial"><i></i><input type="range" id="bass" min="0" max="100"></span><span>Бас</span><output for="bass"></output></label>
+    <label class="knob"><span class="dial"><i></i><input type="range" id="cabin" min="0" max="100"></span><span>Эхо</span><output for="cabin"></output></label>
+    <label class="knob"><span class="dial"><i></i><input type="range" id="road" min="0" max="100"></span><span>Дорога</span><output for="road"></output></label>
+    <label class="knob"><span class="dial"><i></i><input type="range" id="volume" min="0" max="100"></span><span>Громкость</span><output for="volume"></output></label>
+  </div>
+</div>
+
+<button id="compare" type="button" disabled>Держи, чтобы услышать оригинал</button>
+
+<footer>
+  <span><b id="key-view"></b> вид</span>
+  <span><b id="key-windows"></b> окна</span>
+</footer>
+
+<script src="defaults.js"></script>
+<script src="scene.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
